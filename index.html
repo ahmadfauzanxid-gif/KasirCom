@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e"><title>KASIR.COM — Kasir & Gudang</title>
+<meta name="description" content="KASIR.COM — aplikasi kasir, stok, dan gudang praktis untuk usaha Anda.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/ksc-share.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KASIR.COM"><meta property="og:title" content="KASIR.COM — Kasir • Stok • Gudang"><meta property="og:description" content="Kelola penjualan, stok barang, dan gudang dalam satu aplikasi praktis."><meta property="og:url" content="https://kasircom.vercel.app/"><meta property="og:image" content="https://kasircom.vercel.app/ksc-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="KASIR.COM — Kasir • Stok • Gudang"><meta name="twitter:description" content="Kelola penjualan, stok barang, dan gudang dalam satu aplikasi praktis."><meta name="twitter:image" content="https://kasircom.vercel.app/ksc-share.png">
+<style>
+:root{--green:#0f766e;--green2:#115e59;--mint:#ccfbf1;--bg:#f3f7f6;--card:#fff;--ink:#172b2a;--muted:#70817f;--line:#e3ece9;--red:#dc2626;--amber:#b45309;--shadow:0 8px 24px #123b3510}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--green);color:#fff}.soft{background:#e6f4f1;color:var(--green2)}.plain{background:#f3f6f5;color:var(--ink)}.danger{background:#fee2e2;color:#991b1b}.app{max-width:1180px;margin:auto;padding:14px}.top{display:flex;align-items:center;gap:12px;background:var(--card);padding:14px 16px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);position:sticky;top:8px;z-index:5}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--green),#14b8a6);display:grid;place-items:center;color:white;font-size:24px;font-weight:900;box-shadow:0 5px 12px #0f766e30}.brand{flex:1}.brand h1{font-size:18px;margin:0}.brand small{color:var(--muted)}.top .date{font-size:12px;color:var(--muted);text-align:right}.layout{display:grid;grid-template-columns:220px 1fr;gap:16px;margin-top:16px}.nav{background:white;border:1px solid var(--line);border-radius:18px;padding:10px;height:max-content;position:sticky;top:90px}.nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;color:#526361;margin:3px 0}.nav button.active{background:var(--mint);color:var(--green2)}.content{min-width:0}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 14px}.pagehead h2{margin:0;font-size:22px}.pagehead p{margin:3px 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:var(--shadow)}.dashlink{cursor:pointer;transition:transform .12s,box-shadow .12s}.dashlink:active{transform:scale(.985)}.dashlink:focus-visible{outline:3px solid #0f766e55;outline-offset:2px}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:5px}.stat .sub{font-size:12px;color:var(--muted)}.panel{margin-top:14px}.panel h3{margin:0 0 12px;font-size:16px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{min-height:76px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px}.scanbox{display:flex;gap:8px;flex-wrap:wrap}.scanbox input{flex:1;min-width:180px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:11px}.field label{font-size:12px;font-weight:700;color:#5d706d}.field input,.field select,.scanbox input,.search{width:100%;border:1px solid #d9e5e1;background:#fff;border-radius:11px;padding:12px;color:var(--ink);outline:none}.field input:focus,.scanbox input:focus,.search:focus{border-color:var(--green);box-shadow:0 0 0 3px #0f766e14}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.formgrid .field{margin:0}.wide{grid-column:1/-1}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:700;background:#fafcfb}td strong{font-size:14px}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#e7f5f1;color:var(--green2);font-size:11px;font-weight:700}.low{background:#fff1d6;color:#92400e}.empty{text-align:center;color:var(--muted);padding:28px}.cartrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.cartrow .desc{flex:1}.cartrow small{display:block;color:var(--muted)}.qty{display:flex;align-items:center;gap:6px}.qty button{padding:5px 9px;border-radius:8px}.total{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding:14px 0}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.notice{background:#effaf7;border:1px solid #c7eee4;border-radius:12px;padding:12px;color:#27655d;font-size:13px;margin-bottom:12px}.camera{width:100%;max-height:280px;background:#102b29;border-radius:14px;object-fit:cover;margin-top:10px}.hidden{display:none!important}.bottomnav{display:none}.small{font-size:12px;color:var(--muted)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173a36;color:white;padding:12px 18px;border-radius:99px;box-shadow:var(--shadow);z-index:20;max-width:90%;text-align:center}.modalbg{position:fixed;inset:0;background:#102b2980;display:grid;place-items:center;padding:16px;z-index:30}.modal{width:min(520px,100%);background:white;border-radius:20px;padding:20px;max-height:90vh;overflow:auto}.modal h3{margin-top:0}.modalactions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.nav{display:none}.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom));z-index:10;justify-content:space-around}.bottomnav button{background:transparent;padding:7px 5px;font-size:10px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}.bottomnav button.active{color:var(--green)}.bottomnav b{font-size:19px}.app{padding:10px 10px 88px}.top{top:4px}.top .date{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:13px}.stat strong{font-size:21px}.quick{grid-template-columns:1fr}.quick button{min-height:54px}.twocol{grid-template-columns:1fr}.pagehead h2{font-size:20px}}
+@media(max-width:440px){.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.logo{width:42px;height:42px}.brand h1{font-size:16px}}
+
+.cataloggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:12px}
+.productcard{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:112px}
+.productcard strong{font-size:13px;line-height:1.3}.productcard .price{color:var(--green);font-weight:900;font-size:15px}.productcard small{color:var(--muted)}.productcard:disabled{opacity:.5}
+.qrisbox{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:14px;background:#f8fbfa;border:1px dashed #b8d8d0;border-radius:14px}.qrisbox img{max-width:250px;width:100%;height:auto;object-fit:contain;background:white;border-radius:10px}
+@media(max-width:440px){.cataloggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.productcatalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:9px}.producttile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:132px;color:var(--ink)}.producttile .producticon{display:grid;place-items:center;background:#e6f4f1;color:var(--green);width:34px;height:34px;border-radius:10px;font-size:20px}.producttile small{font-size:11px;color:var(--muted)}.producttile strong{color:var(--green2);margin-top:auto}.producttile:active{transform:scale(.98)}@media(max-width:440px){.productcatalog{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
+<body>
+
+<section id="kscAuthGate" style="position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#eaf7f4,#f3f7f6 55%,#dff4ef);display:grid;place-items:center;padding:16px;overflow:auto">
+ <div style="width:min(460px,100%);background:white;border:1px solid #dcece7;border-radius:24px;padding:24px;box-shadow:0 18px 50px #123b3520">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><div class="logo">KSC</div><div><h2 style="margin:0;font-size:22px">KASIR.COM</h2><small style="color:#70817f">Kasir • Stok • Gudang</small></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f0f7f5;padding:5px;border-radius:13px;margin-bottom:18px"><button type="button" id="kscTabLogin" class="primary" style="padding:10px">Masuk</button><button type="button" id="kscTabRegister" class="plain" style="padding:10px">Daftar akun</button></div>
+  <div id="kscRegisterFields" class="hidden"><div class="field"><label>Nama pemilik</label><input id="kscAuthName" autocomplete="name" placeholder="Nama Anda"></div></div>
+  <div class="field"><label>Email</label><input id="kscAuthEmail" type="email" autocomplete="username" placeholder="nama@email.com"></div>
+  <div class="field"><label>Kata sandi (minimal 8 karakter)</label><input id="kscAuthPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Masukkan kata sandi"></div>
+  <div id="kscConfirmField" class="field hidden"><label>Konfirmasi kata sandi</label><input id="kscAuthConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Ulangi kata sandi"></div>
+  <button class="primary" id="kscLogin" style="width:100%">Masuk ke aplikasi</button><button class="primary hidden" id="kscRegister" style="width:100%">Buat akun</button>
+  <p id="kscAuthMessage" class="small" role="status" style="margin-top:12px"></p>
+  <p class="small" style="background:#f7faf9;border-radius:11px;padding:10px;margin-bottom:0">Akun disimpan di browser/perangkat ini. Login ini bersifat lokal dan tidak tersinkron otomatis antarperangkat.</p>
+ </div>
+</section>
+<div class="app" id="kscAppShell" style="display:none">
+<header class="top"><div class="logo">KSC</div><div class="brand"><h1>KASIR.COM</h1><small>Kasir • Stok • Gudang</small></div><div class="date" id="today"></div><button class="plain" id="kscSignOut" style="padding:8px 10px">Keluar</button></header>
+<div class="layout">
+<nav class="nav" id="sidenav"></nav><main class="content" id="main"></main>
+</div>
+<nav class="bottomnav" id="bottomnav"></nav>
+</div><div id="overlay"></div><div id="toast" class="toast hidden"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), money=n=>'Rp '+Number(n||0).toLocaleString('id-ID'), date=()=>new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+const initial={items:[],sales:[],receipts:[],settings:{store:'KASIR.COM'}};
+let db;try{db=JSON.parse(localStorage.getItem('majujaya_db_v1'))||initial}catch{db=initial}
+db.items ||= [];db.sales ||= [];db.receipts ||= [];db.settings ||= {store:'KASIR.COM'};
+let page='home',cart=[],stream=null,scanTimer=null,scanInputTimer=null,lastAutoScan='',lastAutoScanAt=0,scanBusy=false;
+const save=()=>{const key='majujaya_db_v1',old=localStorage.getItem(key),next=JSON.stringify(db);try{localStorage.setItem(key,next);if(old){try{localStorage.setItem(key+'_safety',old)}catch{try{localStorage.removeItem(key+'_safety')}catch{}}}return true}catch(e){try{localStorage.removeItem(key+'_safety');localStorage.setItem(key,next);return true}catch{toast('Penyimpanan penuh/tidak tersedia. Ekspor backup data sekarang.');return false}}};
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const toast=t=>{let el=$('#toast');el.textContent=t;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2600)};
+const navs=[['home','⌂','Ringkasan'],['incoming','＋','Barang Masuk'],['sale','▣','Kasir'],['stock','▤','Stok Barang'],['reports','▥','Laporan'],['settings','⚙','Pengaturan']];
+function renderNav(){let html=navs.map(([k,ic,t])=>`<button class="${page===k?'active':''}" data-page="${k}"><b>${ic}</b>${t}</button>`).join('');$('#sidenav').innerHTML=html;$('#bottomnav').innerHTML=navs.map(([k,ic,t])=>`<button class="${page===k?'active':''}" data-page="${k}"><b>${ic}</b>${t}</button>`).join('');document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;stopCamera();render()})}
+function head(title,sub,action=''){let exportBtn=page==='reports'?'':'<button class="primary" id="exportExcelGlobal">⇩ Ekspor Excel</button>';return `<div class="pagehead"><div><h2>${title}</h2><p>${sub}</p></div>${action||exportBtn}</div>`}
+function stats(){let stock=db.items.reduce((s,x)=>s+Number(x.stock||0),0),today=new Date().toDateString(),sales=db.sales.filter(x=>new Date(x.date).toDateString()===today);return `<div class="grid"><div class="stat dashlink" role="button" tabindex="0" data-stat="stock"><span class="label">Jenis Barang</span><strong>${db.items.length}</strong><span class="sub">SKU tersimpan</span></div><div class="stat dashlink" role="button" tabindex="0" data-stat="stock"><span class="label">Total Stok</span><strong>${stock.toLocaleString('id-ID')}</strong><span class="sub">unit di gudang</span></div><div class="stat dashlink" role="button" tabindex="0" data-stat="reports"><span class="label">Penjualan Hari Ini</span><strong>${money(sales.reduce((s,x)=>s+x.total,0))}</strong><span class="sub">${sales.length} transaksi</span></div><div class="stat dashlink" role="button" tabindex="0" data-stat="stock"><span class="label">Stok Menipis</span><strong>${db.items.filter(x=>x.stock<=5).length}</strong><span class="sub">barang ≤ 5 unit</span></div></div>`}
+function home(){return head('Ringkasan','Pantau kasir dan gudang Anda.')+`<p class="small">Mode offline · data tersimpan di perangkat ini.</p>`+stats()+`<section class="panel"><h3>Akses cepat</h3><div class="quick"><button class="soft" data-go="incoming">＋ <span>Scan Barang Masuk</span></button><button class="primary" data-go="sale">▣ <span>Mulai Kasir</span></button><button class="plain" data-go="stock">▤ <span>Kelola Stok</span></button></div></section><section class="panel"><h3>Katalog barang lengkap</h3><p class="small">Pilih atau cocokkan barcode dari daftar katalog saat menambah stok.</p>${itemsTable(db.items.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'id')))}</section><section class="panel"><h3>Transaksi terbaru</h3>${salesTable(db.sales.slice(-5).reverse())}</section>`}
+function itemsTable(items){if(!items.length)return '<div class="empty">Belum ada barang. Scan barcode pada menu Barang Masuk.</div>';return `<div class="tablewrap"><table><thead><tr><th>Barang</th><th>Barcode</th><th>Stok</th><th>Harga jual</th></tr></thead><tbody>${items.map(x=>`<tr><td><strong>${esc(x.name)}</strong><br><span class="small">${esc(x.unit||'pcs')}</span></td><td>${esc(x.barcode)}</td><td><span class="pill ${x.stock<=5?'low':''}">${x.stock}</span></td><td>${money(x.price)}</td></tr>`).join('')}</tbody></table></div>`}
+function salesTable(items){if(!items.length)return '<div class="empty">Belum ada transaksi penjualan.</div>';return `<div class="tablewrap"><table><thead><tr><th>Waktu</th><th>Jumlah item</th><th>Total</th></tr></thead><tbody>${items.map(x=>`<tr><td>${new Date(x.date).toLocaleString('id-ID')}</td><td>${x.lines.reduce((a,b)=>a+b.qty,0)}</td><td><strong>${money(x.total)}</strong></td></tr>`).join('')}</tbody></table></div>`}
+const quickCatalog=[
+{name:'Mi instan goreng',unit:'pcs',price:3500,icon:'🍜'},
+{name:'Air mineral 600 ml',unit:'botol',price:3000,icon:'💧'},
+{name:'Susu UHT 250 ml',unit:'kotak',price:6000,icon:'🥛'},
+{name:'Minyak goreng 1 liter',unit:'pouch',price:18000,icon:'🛢️'},
+{name:'Gula pasir 1 kg',unit:'kg',price:17000,icon:'🍚'},
+{name:'Beras 5 kg',unit:'karung',price:75000,icon:'🌾'},
+{name:'Kopi sachet',unit:'sachet',price:2000,icon:'☕'},
+{name:'Sabun mandi',unit:'pcs',price:4500,icon:'🧼'},
+{name:'Detergen sachet',unit:'sachet',price:1500,icon:'🫧'},
+{name:'Telur ayam',unit:'pcs',price:2500,icon:'🥚'},
+{name:'Roti kemasan',unit:'pcs',price:5000,icon:'🍞'},
+{name:'Tisu kemasan',unit:'pack',price:7000,icon:'🧻'},
+{name:'Air mineral 330 ml',unit:'botol',price:2000,icon:'💧'},
+{name:'Air mineral 1,5 liter',unit:'botol',price:5000,icon:'💧'},
+{name:'Teh botol 350 ml',unit:'botol',price:5000,icon:'🧃'},
+{name:'Teh kotak 200 ml',unit:'kotak',price:3500,icon:'🧃'},
+{name:'Minuman rasa jeruk',unit:'botol',price:4000,icon:'🍊'},
+{name:'Minuman isotonik',unit:'botol',price:7000,icon:'🥤'},
+{name:'Soda kaleng',unit:'kaleng',price:8000,icon:'🥤'},
+{name:'Susu kental manis sachet',unit:'sachet',price:1500,icon:'🥛'},
+{name:'Susu bubuk sachet',unit:'sachet',price:2500,icon:'🥛'},
+{name:'Mie instan kuah',unit:'pcs',price:3000,icon:'🍜'},
+{name:'Mie instan kari',unit:'pcs',price:3500,icon:'🍜'},
+{name:'Bihun kemasan',unit:'pack',price:5000,icon:'🍜'},
+{name:'Biskuit cokelat',unit:'pack',price:6000,icon:'🍪'},
+{name:'Biskuit sandwich',unit:'pack',price:5000,icon:'🍪'},
+{name:'Wafer cokelat',unit:'pack',price:4000,icon:'🍫'},
+{name:'Permen mint',unit:'pack',price:3000,icon:'🍬'},
+{name:'Permen buah',unit:'pack',price:2500,icon:'🍬'},
+{name:'Cokelat batang',unit:'pcs',price:8000,icon:'🍫'},
+{name:'Keripik kentang',unit:'pack',price:9000,icon:'🥔'},
+{name:'Keripik singkong',unit:'pack',price:5000,icon:'🍟'},
+{name:'Snack jagung',unit:'pack',price:4000,icon:'🍿'},
+{name:'Kacang kemasan',unit:'pack',price:6000,icon:'🥜'},
+{name:'Roti tawar',unit:'pack',price:15000,icon:'🍞'},
+{name:'Roti isi cokelat',unit:'pcs',price:5000,icon:'🍞'},
+{name:'Selai cokelat',unit:'jar',price:18000,icon:'🍫'},
+{name:'Margarin sachet',unit:'sachet',price:2000,icon:'🧈'},
+{name:'Sarden kaleng',unit:'kaleng',price:14000,icon:'🥫'},
+{name:'Kornet kaleng',unit:'kaleng',price:18000,icon:'🥫'},
+{name:'Saus sambal',unit:'botol',price:12000,icon:'🌶️'},
+{name:'Saus tomat',unit:'botol',price:10000,icon:'🍅'},
+{name:'Kecap manis sachet',unit:'sachet',price:1000,icon:'🍯'},
+{name:'Kecap manis botol',unit:'botol',price:15000,icon:'🍯'},
+{name:'Garam 500 g',unit:'pack',price:4000,icon:'🧂'},
+{name:'Tepung terigu 1 kg',unit:'pack',price:12000,icon:'🌾'},
+{name:'Tepung tapioka',unit:'pack',price:7000,icon:'🌾'},
+{name:'Bumbu masak sachet',unit:'sachet',price:1000,icon:'🧂'},
+{name:'Kaldu bubuk',unit:'sachet',price:1500,icon:'🧂'},
+{name:'Margarin 200 g',unit:'pack',price:9000,icon:'🧈'},
+{name:'Minyak goreng 2 liter',unit:'pouch',price:36000,icon:'🛢️'},
+{name:'Beras 1 kg',unit:'kg',price:15000,icon:'🌾'},
+{name:'Beras 10 kg',unit:'karung',price:150000,icon:'🌾'},
+{name:'Telur ayam 1 kg',unit:'kg',price:30000,icon:'🥚'},
+{name:'Makanan kucing',unit:'sachet',price:2500,icon:'🐱'},
+{name:'Popok bayi',unit:'pcs',price:2500,icon:'🍼'},
+{name:'Tisu basah',unit:'pack',price:8000,icon:'🧻'},
+{name:'Pembalut wanita',unit:'pack',price:12000,icon:'🩹'},
+{name:'Sampo sachet',unit:'sachet',price:1000,icon:'🧴'},
+{name:'Sampo botol',unit:'botol',price:18000,icon:'🧴'},
+{name:'Pasta gigi',unit:'pcs',price:12000,icon:'🪥'},
+{name:'Sikat gigi',unit:'pcs',price:8000,icon:'🪥'},
+{name:'Sabun cuci piring',unit:'pouch',price:8000,icon:'🧽'},
+{name:'Pembersih lantai',unit:'pouch',price:9000,icon:'🧹'},
+{name:'Pemutih pakaian',unit:'botol',price:10000,icon:'🧴'},
+{name:'Pewangi pakaian',unit:'sachet',price:1500,icon:'🌸'},
+{name:'Pewangi pakaian botol',unit:'botol',price:15000,icon:'🌸'},
+{name:'Pembersih toilet',unit:'botol',price:18000,icon:'🧼'},
+{name:'Obat nyamuk bakar',unit:'pack',price:6000,icon:'🦟'},
+{name:'Obat nyamuk elektrik isi',unit:'pack',price:12000,icon:'🦟'},
+{name:'Korek api',unit:'pcs',price:3000,icon:'🔥'},
+{name:'Baterai AA',unit:'pcs',price:5000,icon:'🔋'},
+{name:'Baterai AAA',unit:'pcs',price:5000,icon:'🔋'},
+{name:'Lampu LED',unit:'pcs',price:25000,icon:'💡'},
+{name:'Pulpen',unit:'pcs',price:3000,icon:'🖊️'},
+{name:'Pensil',unit:'pcs',price:2000,icon:'✏️'},
+{name:'Buku tulis',unit:'pcs',price:5000,icon:'📒'},
+{name:'Penghapus',unit:'pcs',price:2000,icon:'🧽'},
+{name:'Plastik kresek',unit:'pack',price:5000,icon:'🛍️'},
+{name:'Gelas plastik',unit:'pack',price:10000,icon:'🥤'},
+{name:'Sedotan',unit:'pack',price:5000,icon:'🥤'},
+{name:'Masker sekali pakai',unit:'pack',price:12000,icon:'😷'},
+{name:'Minyak kayu putih',unit:'botol',price:18000,icon:'🌿'},
+{name:'Minyak telon',unit:'botol',price:20000,icon:'🌿'},
+{name:'Vitamin C',unit:'strip',price:5000,icon:'🍊'},
+{name:'Kapas',unit:'pack',price:7000,icon:'☁️'},
+{name:'Plester luka',unit:'pack',price:5000,icon:'🩹'},
+{name:'Es krim stik',unit:'pcs',price:5000,icon:'🍦'},
+{name:'Sosis siap makan',unit:'pcs',price:4000,icon:'🌭'},
+{name:'Keju lembaran',unit:'pack',price:12000,icon:'🧀'},
+{name:'Mayones sachet',unit:'sachet',price:1500,icon:'🥫'},
+{name:'Cuka makan',unit:'botol',price:8000,icon:'🍶'},
+{name:'Kertas minyak',unit:'pack',price:5000,icon:'📄'},
+{name:'Aluminium foil',unit:'roll',price:18000,icon:'🧻'},
+{name:"Air mineral 220 ml",unit:"botol",price:2000,icon:"💧"},
+{name:"Air mineral 750 ml",unit:"botol",price:3000,icon:"💧"},
+{name:"Air mineral 1 liter",unit:"botol",price:3500,icon:"💧"},
+{name:"Air mineral 2 liter",unit:"botol",price:4000,icon:"💧"},
+{name:"Air mineral galon",unit:"botol",price:4500,icon:"💧"},
+{name:"Teh siap minum 200 ml",unit:"botol",price:3000,icon:"🧃"},
+{name:"Teh siap minum 250 ml",unit:"botol",price:3500,icon:"🧃"},
+{name:"Teh siap minum 300 ml",unit:"botol",price:4500,icon:"🧃"},
+{name:"Teh siap minum 350 ml",unit:"botol",price:5000,icon:"🧃"},
+{name:"Teh siap minum 450 ml",unit:"botol",price:5500,icon:"🧃"},
+{name:"Teh siap minum 500 ml",unit:"botol",price:6500,icon:"🧃"},
+{name:"Teh siap minum 1 liter",unit:"botol",price:7000,icon:"🧃"},
+{name:"Teh siap minum 1,5 liter",unit:"botol",price:7500,icon:"🧃"},
+{name:"Susu UHT 125 ml",unit:"kotak",price:3500,icon:"🥛"},
+{name:"Susu UHT 200 ml",unit:"kotak",price:4500,icon:"🥛"},
+{name:"Susu UHT 500 ml",unit:"kotak",price:6000,icon:"🥛"},
+{name:"Susu UHT 750 ml",unit:"kotak",price:6500,icon:"🥛"},
+{name:"Susu UHT 1 liter",unit:"kotak",price:7500,icon:"🥛"},
+{name:"Susu UHT rasa cokelat 200 ml",unit:"kotak",price:8000,icon:"🥛"},
+{name:"Susu UHT rasa stroberi 200 ml",unit:"kotak",price:9000,icon:"🥛"},
+{name:"Susu steril 125 ml",unit:"kaleng",price:5000,icon:"🥛"},
+{name:"Susu steril 189 ml",unit:"kaleng",price:6000,icon:"🥛"},
+{name:"Susu steril 200 ml",unit:"kaleng",price:7000,icon:"🥛"},
+{name:"Susu steril 250 ml",unit:"kaleng",price:8500,icon:"🥛"},
+{name:"Susu steril rasa cokelat 189 ml",unit:"kaleng",price:9500,icon:"🥛"},
+{name:"Susu steril rasa vanilla 189 ml",unit:"kaleng",price:10500,icon:"🥛"},
+{name:"Susu steril rasa madu 189 ml",unit:"kaleng",price:11500,icon:"🥛"},
+{name:"Susu steril rasa kopi 189 ml",unit:"kaleng",price:12500,icon:"🥛"},
+{name:"Kopi instan original sachet",unit:"sachet",price:1000,icon:"☕"},
+{name:"Kopi instan gula sachet",unit:"sachet",price:1000,icon:"☕"},
+{name:"Kopi instan kopi susu sachet",unit:"sachet",price:1500,icon:"☕"},
+{name:"Kopi instan kopi moka sachet",unit:"sachet",price:1500,icon:"☕"},
+{name:"Kopi instan kopi jahe sachet",unit:"sachet",price:2000,icon:"☕"},
+{name:"Kopi instan kopi hitam sachet",unit:"sachet",price:2000,icon:"☕"},
+{name:"Kopi instan 3-in-1 sachet",unit:"sachet",price:2500,icon:"☕"},
+{name:"Kopi instan kemasan 100 g",unit:"sachet",price:2500,icon:"☕"},
+{name:"Minuman serbuk rasa jeruk sachet",unit:"sachet",price:1000,icon:"🥤"},
+{name:"Minuman serbuk rasa mangga sachet",unit:"sachet",price:1000,icon:"🥤"},
+{name:"Minuman serbuk rasa anggur sachet",unit:"sachet",price:1500,icon:"🥤"},
+{name:"Minuman serbuk rasa jambu sachet",unit:"sachet",price:1500,icon:"🥤"},
+{name:"Minuman serbuk rasa lemon sachet",unit:"sachet",price:2000,icon:"🥤"},
+{name:"Minuman serbuk rasa melon sachet",unit:"sachet",price:2000,icon:"🥤"},
+{name:"Minuman serbuk rasa stroberi sachet",unit:"sachet",price:2500,icon:"🥤"},
+{name:"Minuman serbuk rasa cokelat sachet",unit:"sachet",price:2500,icon:"🥤"},
+{name:"Minuman energi 150 ml",unit:"botol",price:4000,icon:"🥤"},
+{name:"Minuman energi 250 ml",unit:"botol",price:5000,icon:"🥤"},
+{name:"Minuman energi 300 ml",unit:"botol",price:6000,icon:"🥤"},
+{name:"Minuman energi kaleng 250 ml",unit:"botol",price:6500,icon:"🥤"},
+{name:"Minuman energi kaleng 330 ml",unit:"botol",price:7500,icon:"🥤"},
+{name:"Minuman energi rasa original 250 ml",unit:"botol",price:8500,icon:"🥤"},
+{name:"Minuman energi rasa anggur 250 ml",unit:"botol",price:9500,icon:"🥤"},
+{name:"Minuman energi rasa jeruk 250 ml",unit:"botol",price:10000,icon:"🥤"},
+{name:"Soda 200 ml",unit:"botol",price:4500,icon:"🥤"},
+{name:"Soda 250 ml",unit:"botol",price:5500,icon:"🥤"},
+{name:"Soda 330 ml",unit:"botol",price:6500,icon:"🥤"},
+{name:"Soda 350 ml",unit:"botol",price:7500,icon:"🥤"},
+{name:"Soda 500 ml",unit:"botol",price:8500,icon:"🥤"},
+{name:"Soda 1 liter",unit:"botol",price:9500,icon:"🥤"},
+{name:"Soda rasa lemon 250 ml",unit:"botol",price:10500,icon:"🥤"},
+{name:"Soda rasa cola 250 ml",unit:"botol",price:11500,icon:"🥤"},
+{name:"Mi instan goreng original",unit:"pcs",price:2500,icon:"🍜"},
+{name:"Mi instan goreng pedas",unit:"pcs",price:3000,icon:"🍜"},
+{name:"Mi instan kuah ayam",unit:"pcs",price:3500,icon:"🍜"},
+{name:"Mi instan kuah kari",unit:"pcs",price:4000,icon:"🍜"},
+{name:"Mi instan kuah soto",unit:"pcs",price:4500,icon:"🍜"},
+{name:"Mi instan kuah baso",unit:"pcs",price:5000,icon:"🍜"},
+{name:"Mi instan rasa rendang",unit:"pcs",price:6000,icon:"🍜"},
+{name:"Mi instan rasa seafood",unit:"pcs",price:6500,icon:"🍜"},
+{name:"Mi cup cup cup kecil",unit:"cup",price:4500,icon:"🍜"},
+{name:"Mi cup cup cup besar",unit:"cup",price:5500,icon:"🍜"},
+{name:"Mi cup rasa ayam",unit:"cup",price:6500,icon:"🍜"},
+{name:"Mi cup rasa kari",unit:"cup",price:7500,icon:"🍜"},
+{name:"Mi cup rasa soto",unit:"cup",price:8500,icon:"🍜"},
+{name:"Mi cup rasa pedas",unit:"cup",price:9500,icon:"🍜"},
+{name:"Mi cup rasa goreng",unit:"cup",price:10500,icon:"🍜"},
+{name:"Mi cup rasa seafood",unit:"cup",price:11500,icon:"🍜"},
+{name:"Biskuit mini 30 g",unit:"pack",price:3000,icon:"🍪"},
+{name:"Biskuit 40 g",unit:"pack",price:3500,icon:"🍪"},
+{name:"Biskuit 60 g",unit:"pack",price:4500,icon:"🍪"},
+{name:"Biskuit 80 g",unit:"pack",price:5000,icon:"🍪"},
+{name:"Biskuit 100 g",unit:"pack",price:5500,icon:"🍪"},
+{name:"Biskuit 150 g",unit:"pack",price:6500,icon:"🍪"},
+{name:"Biskuit 200 g",unit:"pack",price:7000,icon:"🍪"},
+{name:"Biskuit keluarga 300 g",unit:"pack",price:7500,icon:"🍪"},
+{name:"Wafer mini 20 g",unit:"pack",price:2500,icon:"🍫"},
+{name:"Wafer 30 g",unit:"pack",price:3000,icon:"🍫"},
+{name:"Wafer 45 g",unit:"pack",price:3500,icon:"🍫"},
+{name:"Wafer 60 g",unit:"pack",price:4000,icon:"🍫"},
+{name:"Wafer 80 g",unit:"pack",price:4500,icon:"🍫"},
+{name:"Wafer 100 g",unit:"pack",price:5000,icon:"🍫"},
+{name:"Wafer 150 g",unit:"pack",price:6000,icon:"🍫"},
+{name:"Wafer keluarga 200 g",unit:"pack",price:6500,icon:"🍫"},
+{name:"Keripik mini 25 g",unit:"pack",price:3000,icon:"🍟"},
+{name:"Keripik 40 g",unit:"pack",price:3500,icon:"🍟"},
+{name:"Keripik 60 g",unit:"pack",price:4500,icon:"🍟"},
+{name:"Keripik 75 g",unit:"pack",price:5000,icon:"🍟"},
+{name:"Keripik 100 g",unit:"pack",price:5500,icon:"🍟"},
+{name:"Keripik 120 g",unit:"pack",price:6500,icon:"🍟"},
+{name:"Keripik 150 g",unit:"pack",price:7000,icon:"🍟"},
+{name:"Keripik keluarga 250 g",unit:"pack",price:7500,icon:"🍟"},
+{name:"Snack jagung mini 20 g",unit:"pack",price:2500,icon:"🍿"},
+{name:"Snack jagung 30 g",unit:"pack",price:3000,icon:"🍿"},
+{name:"Snack jagung 45 g",unit:"pack",price:3500,icon:"🍿"},
+{name:"Snack jagung 60 g",unit:"pack",price:4000,icon:"🍿"},
+{name:"Snack jagung 75 g",unit:"pack",price:4500,icon:"🍿"},
+{name:"Snack jagung 100 g",unit:"pack",price:5000,icon:"🍿"},
+{name:"Snack jagung rasa keju 60 g",unit:"pack",price:6000,icon:"🍿"},
+{name:"Snack jagung rasa barbeque 60 g",unit:"pack",price:6500,icon:"🍿"},
+{name:"Permen mint 20 g",unit:"pack",price:1500,icon:"🍬"},
+{name:"Permen buah 20 g",unit:"pack",price:2000,icon:"🍬"},
+{name:"Permen kopi 20 g",unit:"pack",price:2000,icon:"🍬"},
+{name:"Permen susu 20 g",unit:"pack",price:2500,icon:"🍬"},
+{name:"Permen jahe 20 g",unit:"pack",price:3000,icon:"🍬"},
+{name:"Permen karet 20 g",unit:"pack",price:3000,icon:"🍬"},
+{name:"Permen lollipop 10 pcs",unit:"pack",price:3500,icon:"🍬"},
+{name:"Permen campur 100 g",unit:"pack",price:4000,icon:"🍬"},
+{name:"Cokelat mini 10 g",unit:"pcs",price:3000,icon:"🍫"},
+{name:"Cokelat batang 20 g",unit:"pcs",price:3500,icon:"🍫"},
+{name:"Cokelat batang 35 g",unit:"pcs",price:4500,icon:"🍫"},
+{name:"Cokelat batang 50 g",unit:"pcs",price:5000,icon:"🍫"},
+{name:"Cokelat wafer 25 g",unit:"pcs",price:5500,icon:"🍫"},
+{name:"Cokelat wafer 40 g",unit:"pcs",price:6500,icon:"🍫"},
+{name:"Cokelat isi kacang 45 g",unit:"pcs",price:7000,icon:"🍫"},
+{name:"Cokelat dark 50 g",unit:"pcs",price:7500,icon:"🍫"},
+{name:"Roti isi keju",unit:"pcs",price:3500,icon:"🍞"},
+{name:"Roti isi stroberi",unit:"pcs",price:4500,icon:"🍞"},
+{name:"Roti isi kacang",unit:"pcs",price:5000,icon:"🍞"},
+{name:"Roti isi krim",unit:"pcs",price:5500,icon:"🍞"},
+{name:"Roti sosis",unit:"pcs",price:6500,icon:"🍞"},
+{name:"Roti roti sobek mini",unit:"pcs",price:7000,icon:"🍞"},
+{name:"Roti roti tawar mini",unit:"pcs",price:7500,icon:"🍞"},
+{name:"Sereal sachet 25 g",unit:"pack",price:5000,icon:"🥣"},
+{name:"Sereal sachet 30 g",unit:"pack",price:6000,icon:"🥣"},
+{name:"Sereal sachet 40 g",unit:"pack",price:7000,icon:"🥣"},
+{name:"Sereal pack 100 g",unit:"pack",price:8500,icon:"🥣"},
+{name:"Sereal pack 150 g",unit:"pack",price:9500,icon:"🥣"},
+{name:"Sereal pack 200 g",unit:"pack",price:10500,icon:"🥣"},
+{name:"Sereal pack 250 g",unit:"pack",price:11500,icon:"🥣"},
+{name:"Sereal keluarga 500 g",unit:"pack",price:12500,icon:"🥣"},
+{name:"Susu bubuk sachet 20 g",unit:"pack",price:5000,icon:"🥛"},
+{name:"Susu bubuk sachet 27 g",unit:"pack",price:6000,icon:"🥛"},
+{name:"Susu bubuk sachet 30 g",unit:"pack",price:7000,icon:"🥛"},
+{name:"Susu bubuk sachet 40 g",unit:"pack",price:8500,icon:"🥛"},
+{name:"Susu bubuk pack 150 g",unit:"pack",price:9500,icon:"🥛"},
+{name:"Susu bubuk pack 250 g",unit:"pack",price:10500,icon:"🥛"},
+{name:"Susu bubuk pack 400 g",unit:"pack",price:11500,icon:"🥛"},
+{name:"Susu bubuk pack 800 g",unit:"pack",price:12500,icon:"🥛"},
+{name:"Susu kental manis sachet 20 g",unit:"sachet",price:1000,icon:"🥛"},
+{name:"Susu kental manis sachet 30 g",unit:"sachet",price:1000,icon:"🥛"},
+{name:"Susu kental manis sachet 40 g",unit:"sachet",price:1500,icon:"🥛"},
+{name:"Susu kental manis pouch 100 g",unit:"sachet",price:1500,icon:"🥛"},
+{name:"Susu kental manis pouch 150 g",unit:"sachet",price:2000,icon:"🥛"},
+{name:"Susu kental manis kaleng 370 g",unit:"sachet",price:2000,icon:"🥛"},
+{name:"Susu kental manis kaleng 500 g",unit:"sachet",price:2500,icon:"🥛"},
+{name:"Susu kental manis kemasan keluarga 1 kg",unit:"sachet",price:2500,icon:"🥛"},
+{name:"Minyak goreng 250 ml",unit:"pouch",price:9000,icon:"🛢️"},
+{name:"Minyak goreng 500 ml",unit:"pouch",price:11000,icon:"🛢️"},
+{name:"Minyak goreng 700 ml",unit:"pouch",price:13000,icon:"🛢️"},
+{name:"Minyak goreng 1,2 liter",unit:"pouch",price:17000,icon:"🛢️"},
+{name:"Minyak goreng 2,5 liter",unit:"pouch",price:21000,icon:"🛢️"},
+{name:"Minyak goreng 5 liter",unit:"pouch",price:23000,icon:"🛢️"},
+{name:"Gula pasir 250 g",unit:"pack",price:5000,icon:"🍚"},
+{name:"Gula pasir 500 g",unit:"pack",price:6000,icon:"🍚"},
+{name:"Gula pasir 2 kg",unit:"pack",price:8500,icon:"🍚"},
+{name:"Gula pasir 3 kg",unit:"pack",price:9500,icon:"🍚"},
+{name:"Gula pasir 5 kg",unit:"pack",price:10500,icon:"🍚"},
+{name:"Gula pasir gula aren 250 g",unit:"pack",price:11500,icon:"🍚"},
+{name:"Gula pasir gula halus 500 g",unit:"pack",price:12500,icon:"🍚"},
+{name:"Beras 2 kg",unit:"pack",price:18500,icon:"🌾"},
+{name:"Beras 3 kg",unit:"pack",price:21500,icon:"🌾"},
+{name:"Beras 25 kg",unit:"pack",price:31500,icon:"🌾"},
+{name:"Beras beras pandan wangi 5 kg",unit:"pack",price:35000,icon:"🌾"},
+{name:"Beras beras merah 1 kg",unit:"pack",price:38000,icon:"🌾"},
+{name:"Tepung terigu 250 g",unit:"pack",price:5000,icon:"🌾"},
+{name:"Tepung terigu 500 g",unit:"pack",price:6000,icon:"🌾"},
+{name:"Tepung terigu 2 kg",unit:"pack",price:8500,icon:"🌾"},
+{name:"Tepung terigu tepung protein tinggi 1 kg",unit:"pack",price:9500,icon:"🌾"},
+{name:"Tepung terigu tepung serbaguna 1 kg",unit:"pack",price:10500,icon:"🌾"},
+{name:"Tepung terigu tepung self-rising 500 g",unit:"pack",price:11500,icon:"🌾"},
+{name:"Tepung terigu tepung premix 500 g",unit:"pack",price:12500,icon:"🌾"},
+{name:"Tepung bumbu serbaguna 200 g",unit:"pack",price:3000,icon:"🌾"},
+{name:"Tepung bumbu serbaguna 250 g",unit:"pack",price:3500,icon:"🌾"},
+{name:"Tepung bumbu crispy 200 g",unit:"pack",price:4500,icon:"🌾"},
+{name:"Tepung bumbu crispy 250 g",unit:"pack",price:5000,icon:"🌾"},
+{name:"Tepung bumbu tempe 200 g",unit:"pack",price:5500,icon:"🌾"},
+{name:"Tepung bumbu bakwan 200 g",unit:"pack",price:6500,icon:"🌾"},
+{name:"Tepung bumbu pisang goreng 200 g",unit:"pack",price:7000,icon:"🌾"},
+{name:"Tepung bumbu ayam goreng 250 g",unit:"pack",price:7500,icon:"🌾"},
+{name:"Garam 100 g",unit:"pack",price:1500,icon:"🧂"},
+{name:"Garam 250 g",unit:"pack",price:2000,icon:"🧂"},
+{name:"Garam 1 kg",unit:"pack",price:2500,icon:"🧂"},
+{name:"Garam garam meja 250 g",unit:"pack",price:3000,icon:"🧂"},
+{name:"Garam garam beryodium 500 g",unit:"pack",price:3000,icon:"🧂"},
+{name:"Garam garam halus 500 g",unit:"pack",price:3500,icon:"🧂"},
+{name:"Garam garam kasar 500 g",unit:"pack",price:4000,icon:"🧂"},
+{name:"Bumbu kaldu ayam sachet",unit:"sachet",price:1000,icon:"🧂"},
+{name:"Bumbu kaldu sapi sachet",unit:"sachet",price:1000,icon:"🧂"},
+{name:"Bumbu kaldu jamur sachet",unit:"sachet",price:1500,icon:"🧂"},
+{name:"Bumbu kaldu ikan sachet",unit:"sachet",price:1500,icon:"🧂"},
+{name:"Bumbu kaldu kaldu ayam 100 g",unit:"sachet",price:2000,icon:"🧂"},
+{name:"Bumbu kaldu kaldu sapi 100 g",unit:"sachet",price:2000,icon:"🧂"},
+{name:"Bumbu kaldu kaldu jamur 100 g",unit:"sachet",price:2500,icon:"🧂"},
+{name:"Bumbu kaldu bumbu penyedap 250 g",unit:"sachet",price:2500,icon:"🧂"},
+{name:"Kecap manis sachet 20 ml",unit:"botol",price:4000,icon:"🍯"},
+{name:"Kecap manis sachet 60 ml",unit:"botol",price:5000,icon:"🍯"},
+{name:"Kecap manis botol 135 ml",unit:"botol",price:6000,icon:"🍯"},
+{name:"Kecap manis botol 275 ml",unit:"botol",price:6500,icon:"🍯"},
+{name:"Kecap manis botol 520 ml",unit:"botol",price:7500,icon:"🍯"},
+{name:"Kecap manis pouch 600 ml",unit:"botol",price:8500,icon:"🍯"},
+{name:"Kecap manis botol 1 liter",unit:"botol",price:9500,icon:"🍯"},
+{name:"Kecap manis kecap asin 150 ml",unit:"botol",price:10000,icon:"🍯"},
+{name:"Saus sambal sachet 8 g",unit:"botol",price:5000,icon:"🌶️"},
+{name:"Saus sambal sachet 20 g",unit:"botol",price:6000,icon:"🌶️"},
+{name:"Saus sambal botol 135 ml",unit:"botol",price:7000,icon:"🌶️"},
+{name:"Saus sambal botol 250 ml",unit:"botol",price:8500,icon:"🌶️"},
+{name:"Saus sambal botol 340 ml",unit:"botol",price:9500,icon:"🌶️"},
+{name:"Saus sambal pouch 500 g",unit:"botol",price:10500,icon:"🌶️"},
+{name:"Saus sambal saus ekstra pedas 250 ml",unit:"botol",price:11500,icon:"🌶️"},
+{name:"Saus sambal saus bawang 250 ml",unit:"botol",price:12500,icon:"🌶️"},
+{name:"Saus tomat sachet 8 g",unit:"botol",price:5000,icon:"🍅"},
+{name:"Saus tomat sachet 20 g",unit:"botol",price:6000,icon:"🍅"},
+{name:"Saus tomat botol 135 ml",unit:"botol",price:7000,icon:"🍅"},
+{name:"Saus tomat botol 250 ml",unit:"botol",price:8500,icon:"🍅"},
+{name:"Saus tomat botol 340 ml",unit:"botol",price:9500,icon:"🍅"},
+{name:"Saus tomat pouch 500 g",unit:"botol",price:10500,icon:"🍅"},
+{name:"Saus tomat saus pasta 250 g",unit:"botol",price:11500,icon:"🍅"},
+{name:"Saus tomat saus pizza 250 g",unit:"botol",price:12500,icon:"🍅"},
+{name:"Sarden 155 g",unit:"kaleng",price:9000,icon:"🥫"},
+{name:"Sarden 200 g",unit:"kaleng",price:11000,icon:"🥫"},
+{name:"Sarden 250 g",unit:"kaleng",price:13000,icon:"🥫"},
+{name:"Sarden 425 g",unit:"kaleng",price:15000,icon:"🥫"},
+{name:"Sarden saus tomat 155 g",unit:"kaleng",price:17000,icon:"🥫"},
+{name:"Sarden saus cabai 155 g",unit:"kaleng",price:19000,icon:"🥫"},
+{name:"Sarden saus tomat 425 g",unit:"kaleng",price:21000,icon:"🥫"},
+{name:"Sarden saus cabai 425 g",unit:"kaleng",price:23000,icon:"🥫"},
+{name:"Kornet 50 g",unit:"kaleng",price:10000,icon:"🥫"},
+{name:"Kornet 100 g",unit:"kaleng",price:12000,icon:"🥫"},
+{name:"Kornet 150 g",unit:"kaleng",price:14500,icon:"🥫"},
+{name:"Kornet 200 g",unit:"kaleng",price:16500,icon:"🥫"},
+{name:"Kornet 250 g",unit:"kaleng",price:19000,icon:"🥫"},
+{name:"Kornet 340 g",unit:"kaleng",price:21000,icon:"🥫"},
+{name:"Kornet sapi 198 g",unit:"kaleng",price:23000,icon:"🥫"},
+{name:"Kornet ayam 198 g",unit:"kaleng",price:25500,icon:"🥫"},
+{name:"Makanan ringan kacang kacang kulit 50 g",unit:"pack",price:3000,icon:"🥜"},
+{name:"Makanan ringan kacang kacang kulit 100 g",unit:"pack",price:3500,icon:"🥜"},
+{name:"Makanan ringan kacang kacang atom 50 g",unit:"pack",price:4500,icon:"🥜"},
+{name:"Makanan ringan kacang kacang atom 100 g",unit:"pack",price:5000,icon:"🥜"},
+{name:"Makanan ringan kacang kacang bawang 50 g",unit:"pack",price:5500,icon:"🥜"},
+{name:"Makanan ringan kacang kacang bawang 100 g",unit:"pack",price:6500,icon:"🥜"},
+{name:"Makanan ringan kacang kacang panggang 75 g",unit:"pack",price:7000,icon:"🥜"},
+{name:"Makanan ringan kacang kacang campur 100 g",unit:"pack",price:7500,icon:"🥜"},
+{name:"Telur telur ayam 1 pcs",unit:"pack",price:2500,icon:"🥚"},
+{name:"Telur telur ayam 6 pcs",unit:"pack",price:3000,icon:"🥚"},
+{name:"Telur telur ayam 10 pcs",unit:"pack",price:3500,icon:"🥚"},
+{name:"Telur telur ayam 15 pcs",unit:"pack",price:4000,icon:"🥚"},
+{name:"Telur telur ayam 1 kg",unit:"pack",price:4500,icon:"🥚"},
+{name:"Telur telur puyuh 10 pcs",unit:"pack",price:5000,icon:"🥚"},
+{name:"Telur telur puyuh 20 pcs",unit:"pack",price:6000,icon:"🥚"},
+{name:"Telur telur asin 1 pcs",unit:"pack",price:6500,icon:"🥚"},
+{name:"Margarin sachet 100 g",unit:"pack",price:3000,icon:"🧈"},
+{name:"Margarin sachet 200 g",unit:"pack",price:3500,icon:"🧈"},
+{name:"Margarin cup 200 g",unit:"pack",price:4500,icon:"🧈"},
+{name:"Margarin cup 250 g",unit:"pack",price:5000,icon:"🧈"},
+{name:"Margarin pack 500 g",unit:"pack",price:5500,icon:"🧈"},
+{name:"Margarin margarin serbaguna 200 g",unit:"pack",price:6500,icon:"🧈"},
+{name:"Margarin butter blend 200 g",unit:"pack",price:7000,icon:"🧈"},
+{name:"Margarin mentega 100 g",unit:"pack",price:7500,icon:"🧈"},
+{name:"Keju slice 5 lembar",unit:"pack",price:5000,icon:"🧀"},
+{name:"Keju slice 10 lembar",unit:"pack",price:6000,icon:"🧀"},
+{name:"Keju cheddar 100 g",unit:"pack",price:7000,icon:"🧀"},
+{name:"Keju cheddar 165 g",unit:"pack",price:8500,icon:"🧀"},
+{name:"Keju cheddar cheddar 250 g",unit:"pack",price:9500,icon:"🧀"},
+{name:"Keju keju oles 120 g",unit:"pack",price:10500,icon:"🧀"},
+{name:"Keju keju parut 100 g",unit:"pack",price:11500,icon:"🧀"},
+{name:"Keju keju mozzarella 100 g",unit:"pack",price:12500,icon:"🧀"},
+{name:"Mayones sachet 10 g",unit:"sachet",price:1500,icon:"🥫"},
+{name:"Mayones sachet 20 g",unit:"sachet",price:2000,icon:"🥫"},
+{name:"Mayones pouch 100 g",unit:"sachet",price:2000,icon:"🥫"},
+{name:"Mayones pouch 250 g",unit:"sachet",price:2500,icon:"🥫"},
+{name:"Mayones botol 150 g",unit:"sachet",price:3000,icon:"🥫"},
+{name:"Mayones botol 300 g",unit:"sachet",price:3000,icon:"🥫"},
+{name:"Mayones rasa original 100 g",unit:"sachet",price:3500,icon:"🥫"},
+{name:"Mayones rasa pedas 100 g",unit:"sachet",price:4000,icon:"🥫"},
+{name:"Sampo sachet 10 ml",unit:"sachet",price:1000,icon:"🧴"},
+{name:"Sampo sachet 12 ml",unit:"sachet",price:1000,icon:"🧴"},
+{name:"Sampo sachet 15 ml",unit:"sachet",price:1500,icon:"🧴"},
+{name:"Sampo botol 70 ml",unit:"sachet",price:1500,icon:"🧴"},
+{name:"Sampo botol 170 ml",unit:"sachet",price:2000,icon:"🧴"},
+{name:"Sampo botol 340 ml",unit:"sachet",price:2000,icon:"🧴"},
+{name:"Sampo anti ketombe 170 ml",unit:"sachet",price:2500,icon:"🧴"},
+{name:"Sampo rambut hitam 170 ml",unit:"sachet",price:2500,icon:"🧴"},
+{name:"Sabun mandi batang 60 g",unit:"pcs",price:2500,icon:"🧼"},
+{name:"Sabun mandi batang 70 g",unit:"pcs",price:3000,icon:"🧼"},
+{name:"Sabun mandi batang 80 g",unit:"pcs",price:3500,icon:"🧼"},
+{name:"Sabun mandi batang 100 g",unit:"pcs",price:4000,icon:"🧼"},
+{name:"Sabun mandi cair pouch 250 ml",unit:"pcs",price:4500,icon:"🧼"},
+{name:"Sabun mandi cair botol 400 ml",unit:"pcs",price:5000,icon:"🧼"},
+{name:"Sabun mandi antibakteri 80 g",unit:"pcs",price:6000,icon:"🧼"},
+{name:"Sabun mandi susu 80 g",unit:"pcs",price:6500,icon:"🧼"},
+{name:"Detergen sachet 25 g",unit:"pack",price:1500,icon:"🫧"},
+{name:"Detergen sachet 45 g",unit:"pack",price:2000,icon:"🫧"},
+{name:"Detergen sachet 50 g",unit:"pack",price:2000,icon:"🫧"},
+{name:"Detergen sachet 70 g",unit:"pack",price:2500,icon:"🫧"},
+{name:"Detergen pack 500 g",unit:"pack",price:3000,icon:"🫧"},
+{name:"Detergen pack 800 g",unit:"pack",price:3000,icon:"🫧"},
+{name:"Detergen pack 1 kg",unit:"pack",price:3500,icon:"🫧"},
+{name:"Detergen pouch 1,6 kg",unit:"pack",price:4000,icon:"🫧"},
+{name:"Pelembut pakaian sachet 20 ml",unit:"sachet",price:1000,icon:"🌸"},
+{name:"Pelembut pakaian sachet 25 ml",unit:"sachet",price:1000,icon:"🌸"},
+{name:"Pelembut pakaian sachet 40 ml",unit:"sachet",price:1500,icon:"🌸"},
+{name:"Pelembut pakaian pouch 300 ml",unit:"sachet",price:1500,icon:"🌸"},
+{name:"Pelembut pakaian pouch 700 ml",unit:"sachet",price:2000,icon:"🌸"},
+{name:"Pelembut pakaian pouch 1 liter",unit:"sachet",price:2000,icon:"🌸"},
+{name:"Pelembut pakaian botol 900 ml",unit:"sachet",price:2500,icon:"🌸"},
+{name:"Pelembut pakaian botol 1,8 liter",unit:"sachet",price:2500,icon:"🌸"},
+{name:"Pewangi pakaian sachet 20 ml",unit:"sachet",price:1000,icon:"🌸"},
+{name:"Pewangi pakaian sachet 30 ml",unit:"sachet",price:1000,icon:"🌸"},
+{name:"Pewangi pakaian sachet 40 ml",unit:"sachet",price:1500,icon:"🌸"},
+{name:"Pewangi pakaian pouch 250 ml",unit:"sachet",price:1500,icon:"🌸"},
+{name:"Pewangi pakaian pouch 500 ml",unit:"sachet",price:2000,icon:"🌸"},
+{name:"Pewangi pakaian pouch 800 ml",unit:"sachet",price:2000,icon:"🌸"},
+{name:"Pewangi pakaian botol 400 ml",unit:"sachet",price:2500,icon:"🌸"},
+{name:"Pewangi pakaian botol 1 liter",unit:"sachet",price:2500,icon:"🌸"},
+{name:"Pembersih lantai sachet 20 ml",unit:"pouch",price:4000,icon:"🧹"},
+{name:"Pembersih lantai pouch 250 ml",unit:"pouch",price:5000,icon:"🧹"},
+{name:"Pembersih lantai pouch 500 ml",unit:"pouch",price:6000,icon:"🧹"},
+{name:"Pembersih lantai pouch 800 ml",unit:"pouch",price:6500,icon:"🧹"},
+{name:"Pembersih lantai botol 450 ml",unit:"pouch",price:7500,icon:"🧹"},
+{name:"Pembersih lantai botol 700 ml",unit:"pouch",price:8500,icon:"🧹"},
+{name:"Pembersih lantai botol 1 liter",unit:"pouch",price:9500,icon:"🧹"},
+{name:"Pembersih lantai botol 2 liter",unit:"pouch",price:10000,icon:"🧹"},
+{name:"Sabun cuci piring pouch 100 ml",unit:"pouch",price:4000,icon:"🧽"},
+{name:"Sabun cuci piring pouch 200 ml",unit:"pouch",price:5000,icon:"🧽"},
+{name:"Sabun cuci piring pouch 400 ml",unit:"pouch",price:6000,icon:"🧽"},
+{name:"Sabun cuci piring pouch 700 ml",unit:"pouch",price:6500,icon:"🧽"},
+{name:"Sabun cuci piring botol 250 ml",unit:"pouch",price:7500,icon:"🧽"},
+{name:"Sabun cuci piring botol 500 ml",unit:"pouch",price:8500,icon:"🧽"},
+{name:"Sabun cuci piring botol 750 ml",unit:"pouch",price:9500,icon:"🧽"},
+{name:"Sabun cuci piring botol 1 liter",unit:"pouch",price:10000,icon:"🧽"},
+{name:"Tisu saku 10 lembar",unit:"pack",price:3000,icon:"🧻"},
+{name:"Tisu saku 20 lembar",unit:"pack",price:3500,icon:"🧻"},
+{name:"Tisu pack 50 lembar",unit:"pack",price:4500,icon:"🧻"},
+{name:"Tisu pack 100 lembar",unit:"pack",price:5000,icon:"🧻"},
+{name:"Tisu roll kecil",unit:"pack",price:5500,icon:"🧻"},
+{name:"Tisu roll besar",unit:"pack",price:6500,icon:"🧻"},
+{name:"Tisu tisu wajah 250 lembar",unit:"pack",price:7000,icon:"🧻"},
+{name:"Tisu tisu toilet 2 roll",unit:"pack",price:7500,icon:"🧻"},
+{name:"Popok bayi NB 4 pcs",unit:"pack",price:3000,icon:"🍼"},
+{name:"Popok bayi S 4 pcs",unit:"pack",price:3500,icon:"🍼"},
+{name:"Popok bayi M 4 pcs",unit:"pack",price:4500,icon:"🍼"},
+{name:"Popok bayi L 4 pcs",unit:"pack",price:5000,icon:"🍼"},
+{name:"Popok bayi XL 4 pcs",unit:"pack",price:5500,icon:"🍼"},
+{name:"Popok bayi M 20 pcs",unit:"pack",price:6500,icon:"🍼"},
+{name:"Popok bayi L 20 pcs",unit:"pack",price:7000,icon:"🍼"},
+{name:"Popok bayi XL 20 pcs",unit:"pack",price:7500,icon:"🍼"},
+{name:"Pembalut regular 8 pcs",unit:"pack",price:4000,icon:"🩹"},
+{name:"Pembalut regular 16 pcs",unit:"pack",price:5000,icon:"🩹"},
+{name:"Pembalut night 8 pcs",unit:"pack",price:6000,icon:"🩹"},
+{name:"Pembalut night 16 pcs",unit:"pack",price:6500,icon:"🩹"},
+{name:"Pembalut pantyliner 20 pcs",unit:"pack",price:7500,icon:"🩹"},
+{name:"Pembalut pantyliner 40 pcs",unit:"pack",price:8500,icon:"🩹"},
+{name:"Pembalut bersalin 10 pcs",unit:"pack",price:9500,icon:"🩹"},
+{name:"Pembalut ultra thin 16 pcs",unit:"pack",price:10000,icon:"🩹"},
+{name:"Pasta gigi 35 g",unit:"pcs",price:4000,icon:"🪥"},
+{name:"Pasta gigi 75 g",unit:"pcs",price:5000,icon:"🪥"},
+{name:"Pasta gigi 120 g",unit:"pcs",price:6000,icon:"🪥"},
+{name:"Pasta gigi 190 g",unit:"pcs",price:6500,icon:"🪥"},
+{name:"Pasta gigi herbal 75 g",unit:"pcs",price:7500,icon:"🪥"},
+{name:"Pasta gigi whitening 75 g",unit:"pcs",price:8500,icon:"🪥"},
+{name:"Pasta gigi anak 45 g",unit:"pcs",price:9500,icon:"🪥"},
+{name:"Pasta gigi sensitif 75 g",unit:"pcs",price:10000,icon:"🪥"},
+{name:"Sikat gigi soft dewasa",unit:"pcs",price:3000,icon:"🪥"},
+{name:"Sikat gigi medium dewasa",unit:"pcs",price:3500,icon:"🪥"},
+{name:"Sikat gigi hard dewasa",unit:"pcs",price:4500,icon:"🪥"},
+{name:"Sikat gigi anak karakter",unit:"pcs",price:5000,icon:"🪥"},
+{name:"Sikat gigi paket 2 pcs",unit:"pcs",price:5500,icon:"🪥"},
+{name:"Sikat gigi paket 3 pcs",unit:"pcs",price:6500,icon:"🪥"},
+{name:"Sikat gigi sikat lidah",unit:"pcs",price:7000,icon:"🪥"},
+{name:"Sikat gigi travel set",unit:"pcs",price:7500,icon:"🪥"},
+{name:"Obat nyamuk bakar 5 pcs",unit:"pack",price:3000,icon:"🦟"},
+{name:"Obat nyamuk bakar 10 pcs",unit:"pack",price:3500,icon:"🦟"},
+{name:"Obat nyamuk bakar 12 pcs",unit:"pack",price:4500,icon:"🦟"},
+{name:"Obat nyamuk elektrik isi 30 malam",unit:"pack",price:5000,icon:"🦟"},
+{name:"Obat nyamuk elektrik isi 45 malam",unit:"pack",price:5500,icon:"🦟"},
+{name:"Obat nyamuk aerosol 200 ml",unit:"pack",price:6500,icon:"🦟"},
+{name:"Obat nyamuk aerosol 400 ml",unit:"pack",price:7000,icon:"🦟"},
+{name:"Obat nyamuk lotion 100 ml",unit:"pack",price:7500,icon:"🦟"},
+{name:"Baterai AA 2 pcs",unit:"pack",price:3000,icon:"🔋"},
+{name:"Baterai AA 4 pcs",unit:"pack",price:3500,icon:"🔋"},
+{name:"Baterai AAA 2 pcs",unit:"pack",price:4500,icon:"🔋"},
+{name:"Baterai AAA 4 pcs",unit:"pack",price:5000,icon:"🔋"},
+{name:"Baterai 9V 1 pcs",unit:"pack",price:5500,icon:"🔋"},
+{name:"Baterai button cell 1 pcs",unit:"pack",price:6500,icon:"🔋"},
+{name:"Baterai button cell 2 pcs",unit:"pack",price:7000,icon:"🔋"},
+{name:"Baterai baterai jam 1 pcs",unit:"pack",price:7500,icon:"🔋"},
+{name:"Alat tulis pulpen biru",unit:"pcs",price:1000,icon:"✏️"},
+{name:"Alat tulis pulpen hitam",unit:"pcs",price:1000,icon:"✏️"},
+{name:"Alat tulis pulpen merah",unit:"pcs",price:1500,icon:"✏️"},
+{name:"Alat tulis pensil 2B",unit:"pcs",price:1500,icon:"✏️"},
+{name:"Alat tulis pensil HB",unit:"pcs",price:2000,icon:"✏️"},
+{name:"Alat tulis spidol permanen",unit:"pcs",price:2000,icon:"✏️"},
+{name:"Alat tulis spidol papan",unit:"pcs",price:2500,icon:"✏️"},
+{name:"Alat tulis highlighter",unit:"pcs",price:2500,icon:"✏️"},
+{name:"Buku tulis isi 32 lembar",unit:"pcs",price:3000,icon:"📒"},
+{name:"Buku tulis isi 38 lembar",unit:"pcs",price:3500,icon:"📒"},
+{name:"Buku tulis isi 40 lembar",unit:"pcs",price:4500,icon:"📒"}
+];
+function incoming(){return head('Barang Masuk','Pilih produk dari katalog atau scan barcode barang.')+`<section class="panel"><div class="notice">📦 Pilih produk katalog untuk memasukkan stok dengan cepat. Jika barang tidak ada, scan barcode atau tambahkan barang baru.</div><div class="scanbox"><input id="inBarcode" placeholder="Scan / masukkan barcode…" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="primary" id="scanIn">Proses</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="soft" id="cameraIn">▣ Buka Kamera</button><button class="plain" id="stopCam" disabled>Hentikan kamera</button><button class="plain" id="newIncomingItem">＋ Barang baru</button></div><video id="video" class="camera hidden" playsinline></video><div id="scanStatus" class="small" style="margin-top:8px"></div></section><section class="panel"><h3>Katalog cepat</h3><p class="small">Contoh barang kebutuhan minimarket. Pilih produk, lalu lengkapi barcode dan jumlah sesuai barang fisik/label produk.</p><input class="search" id="incomingCatalogSearch" placeholder="Cari nama produk…"><div id="incomingCatalog" class="productcatalog" style="margin-top:12px">${incomingCatalogTiles('')}</div></section><section class="panel"><h3>Riwayat barang masuk</h3>${receiptTable(db.receipts.slice(-15).reverse())}</section>`}
+function incomingCatalogTiles(q){let list=quickCatalog.filter(x=>x.name.toLowerCase().includes(String(q||'').toLowerCase()));return list.map((x,i)=>`<button class="producttile" data-quick-in="${quickCatalog.indexOf(x)}" type="button"><span class="producticon">${x.icon}</span><b>${esc(x.name)}</b><small>Satuan: ${esc(x.unit)}</small><strong>${money(x.price)}</strong><small>＋ Tambah stok</small></button>`).join('')||'<div class="empty">Produk tidak ditemukan.</div>'}
+function wireIncomingCatalog(){document.querySelectorAll('[data-quick-in]').forEach(b=>b.onclick=()=>{let product=quickCatalog[Number(b.dataset.quickIn)];if(product)quickProductModal(product)})}
+function quickProductModal(product){showModal(`<h3>Barang masuk · ${esc(product.name)}</h3><div class="field"><label>Barcode produk (opsional)</label><input id="quickBarcode" inputmode="numeric" placeholder="Scan atau isi barcode"></div><div class="formgrid"><div class="field"><label>Harga beli</label><input id="quickBuy" type="number" min="0" value="0"></div><div class="field"><label>Harga jual</label><input id="quickPrice" type="number" min="0" value="${product.price}"></div><div class="field wide"><label>Jumlah masuk</label><input id="quickQty" type="number" min="1" step="1" value="1"></div></div><div class="modalactions"><button class="plain" id="cancelModal">Batal</button><button class="primary" id="saveQuickIncoming">Simpan barang masuk</button></div>`);$('#cancelModal').onclick=closeModal;$('#saveQuickIncoming').onclick=()=>{let barcode=$('#quickBarcode').value.trim(),qty=Number($('#quickQty').value),buy=Number($('#quickBuy').value)||0,price=Number($('#quickPrice').value)||0;if(barcode&&!/^\\d{8,14}$/.test(barcode))return toast('Barcode harus berupa 8–14 angka');if(!Number.isInteger(qty)||qty<1)return toast('Jumlah harus minimal 1');let item=barcode?db.items.find(x=>String(x.barcode)===barcode):null;if(!item)item=db.items.find(x=>x.name.toLowerCase()===product.name.toLowerCase());if(!item){item={id:id(),barcode,name:product.name,unit:product.unit,buy,price,stock:0};db.items.push(item)}else{if(barcode)item.barcode=barcode;item.buy=buy||item.buy;item.price=price||item.price}item.stock=Number(item.stock||0)+qty;db.receipts.push({id:id(),date:new Date().toISOString(),barcode:item.barcode||'',name:item.name,qty});save();closeModal();render();toast('Stok '+item.name+' bertambah '+qty)}}
+function receiptTable(items){if(!items.length)return '<div class="empty">Belum ada barang masuk.</div>';return `<div class="tablewrap"><table><thead><tr><th>Waktu</th><th>Barang</th><th>Barcode</th><th>Jumlah</th></tr></thead><tbody>${items.map(r=>`<tr><td>${new Date(r.date).toLocaleString('id-ID')}</td><td>${esc(r.name)}</td><td>${esc(r.barcode)}</td><td><strong>+${r.qty}</strong></td></tr>`).join('')}</tbody></table></div>`}
+function stock(){return head('Stok Barang','Cari, lihat, dan perbarui data katalog.')+`<section class="panel"><div class="scanbox"><input class="search" id="stockSearch" placeholder="Cari nama atau barcode…"><button class="primary" id="addItem">＋ Barang baru</button></div><div id="stockTable" style="margin-top:12px">${itemsTable(db.items)}</div></section>`}
+function sale(){return head('Kasir','Scan barcode, pilih katalog, lalu bayar.')+`<div class="twocol"><section class="panel"><div class="scanbox"><input id="saleBarcode" placeholder="Scan barcode / cari barang…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="primary" id="addSale">Tambah</button><button class="soft" id="cameraSale">Kamera</button></div><video id="video" class="camera hidden" playsinline></video><div id="productPick" class="cataloggrid"></div></section><section class="panel"><h3>Keranjang</h3><div id="cartList"></div><div class="total"><span>Total</span><span id="cartTotal">${money(0)}</span></div><button class="primary" id="pay" style="width:100%">Pilih Pembayaran</button><button class="plain" id="clearCart" style="width:100%;margin-top:8px">Kosongkan</button></section></div>`}
+function settings(){let st=db.settings||{};return head('Pengaturan Toko','Atur identitas toko dan pembayaran.')+`<section class="panel"><h3>Identitas toko</h3><div class="field"><label>Nama toko / nama dashboard</label><input id="storeName" value="${esc(st.store||'KASIR.COM')}" placeholder="Nama toko Anda"></div><button class="primary" id="saveSettings">Simpan nama toko</button></section><section class="panel"><h3>QRIS toko</h3><p class="small">Unggah gambar QRIS resmi dari merchant/bank Anda. Gambar disimpan di perangkat ini dan ditampilkan saat pelanggan memilih QRIS.</p><input type="file" id="qrisUpload" accept="image/*"><div id="qrisPreview" style="margin-top:12px">${st.qris?`<img src="${st.qris}" alt="QRIS toko" style="max-width:220px;width:100%">`:''}</div><button class="plain" id="removeQris" style="margin-top:8px">Hapus QRIS</button></section><section class="panel"><h3>Scanner & printer</h3><p>Scanner barcode fisik: sambungkan USB/Bluetooth (mode keyboard/HID), lalu scan di kolom barcode. HP: gunakan tombol Kamera pada Barang Masuk atau Kasir, atau sambungkan HP sebagai keyboard scanner Bluetooth.</p><p>Printer struk: sambungkan printer Bluetooth ke Android terlebih dahulu. Gunakan tombol Cetak Struk setelah pembayaran; browser akan membuka dialog cetak sistem. Kompatibilitas cetak langsung Bluetooth bergantung pada printer dan browser.</p></section>`}
+function reports(){let sum=db.sales.reduce((s,x)=>s+x.total,0),qty=db.sales.reduce((s,x)=>s+x.lines.reduce((a,b)=>a+b.qty,0),0);return head('Laporan','Rekap transaksi yang tersimpan di perangkat.')+`<div class="grid"><div class="stat"><span class="label">Total Penjualan</span><strong>${money(sum)}</strong></div><div class="stat"><span class="label">Transaksi</span><strong>${db.sales.length}</strong></div><div class="stat"><span class="label">Barang Terjual</span><strong>${qty}</strong></div><div class="stat"><span class="label">Barang Masuk</span><strong>${db.receipts.reduce((s,x)=>s+x.qty,0)}</strong></div></div><section class="panel"><h3>Riwayat penjualan</h3>${salesTable(db.sales.slice().reverse())}<button class="soft" id="exportCsv">Unduh laporan CSV</button> <button class="primary" id="exportExcel">Ekspor semua laporan Excel</button></section><section class="panel"><h3>Pengaturan pembayaran & struk</h3><p class="small">QRIS: unggah gambar QRIS resmi dari bank/PJP. Gambar disimpan lokal di perangkat ini.</p><div class="field"><label>Gambar QRIS toko</label><input type="file" id="qrisUpload" accept="image/*"></div><div id="qrisPreview">${db.settings.qris?`<img src="${db.settings.qris}" style="max-width:180px;border-radius:12px">`:''}</div><p class="small">Struk: tombol Cetak struk membuka dialog cetak Android. Pilih printer Bluetooth yang sudah dipasangkan di pengaturan Android. Dukungan cetak langsung Bluetooth dari browser berbeda-beda menurut printer.</p><button class="soft" id="backup">Ekspor backup JSON</button> <label class="plain" style="display:inline-block;padding:11px 14px;border-radius:12px;font-weight:700;cursor:pointer">Impor backup<input type="file" id="restore" accept="application/json" hidden></label></section>`}
+function render(){renderNav();let main=$('#main');main.innerHTML=({home,incoming,sale,stock,reports,settings}[page]||home)();wirePage();$('#today').textContent=date();$('.brand h1').textContent=db.settings?.store||'KASIR.COM'}
+function wirePage(){if($('#exportExcelGlobal'))$('#exportExcelGlobal').onclick=exportExcel;document.querySelectorAll('[data-stat]').forEach(el=>{const go=()=>{page=el.dataset.stat;render()};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{page=b.dataset.go;render()});
+if(page==='incoming'){let inp=$('#inBarcode');setTimeout(()=>inp?.focus(),120);
+$('#incomingCatalogSearch').oninput=()=>{$('#incomingCatalog').innerHTML=incomingCatalogTiles($('#incomingCatalogSearch').value);wireIncomingCatalog()};
+$('#newIncomingItem').onclick=()=>itemModal();
+wireIncomingCatalog();$('#scanIn').onclick=()=>processIncoming(inp.value.trim());inp.onkeydown=e=>{if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();clearTimeout(scanInputTimer);autoProcessIncoming(inp.value.trim())}};inp.oninput=()=>{clearTimeout(scanInputTimer);let code=inp.value.trim();if(/^\d{13}$/.test(code))scanInputTimer=setTimeout(()=>autoProcessIncoming(code),700)};$('#cameraIn').onclick=startCamera;$('#stopCam').onclick=stopCamera}
+if(page==='stock'){let search=$('#stockSearch');search.oninput=()=>{$('#stockTable').innerHTML=itemsTable(db.items.filter(x=>(x.name+' '+x.barcode).toLowerCase().includes(search.value.toLowerCase())))};$('#addItem').onclick=()=>itemModal()}
+if(page==='sale'){let inp=$('#saleBarcode');setTimeout(()=>inp?.focus(),120);$('#addSale').onclick=()=>autoAddSale(inp.value.trim());inp.onkeydown=e=>{if(e.key==='Enter'||e.key==='Tab'){if(e.key==='Enter')e.preventDefault();clearTimeout(scanInputTimer);autoAddSale(inp.value.trim());inp.focus()}};renderCart();renderPicks('');inp.oninput=()=>{renderPicks(inp.value);clearTimeout(scanInputTimer);let code=inp.value.replace(/[\r\n\t ]/g,'').trim();if(/^\d{8,13}$/.test(code)&&db.items.some(x=>String(x.barcode||'').replace(/\D/g,'')===code))scanInputTimer=setTimeout(()=>autoAddSale(code),180)};$('#cameraSale').onclick=startCamera;$('#pay').onclick=pay;$('#clearCart').onclick=()=>{cart=[];renderCart();inp.focus()}}
+if(page==='settings'){ $('#saveSettings').onclick=()=>{db.settings||={};db.settings.store=$('#storeName').value.trim()||'KASIR.COM';save();render();toast('Nama toko diperbarui')};$('#qrisUpload').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{db.settings||={};db.settings.qris=r.result;save();render();toast('QRIS tersimpan')};r.readAsDataURL(f)};$('#removeQris').onclick=()=>{if(db.settings)delete db.settings.qris;save();render();toast('QRIS dihapus')}} 
+if(page==='reports'){if($('#exportCsv'))$('#exportCsv').onclick=exportCsv;if($('#exportExcel'))$('#exportExcel').onclick=exportExcel;if($('#backup'))$('#backup').onclick=backup;if($('#restore'))$('#restore').onchange=restore;let q=$('#qrisUpload');if(q)q.onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>1500*1024)return toast('Gambar QRIS maksimal 1,5 MB agar penyimpanan perangkat tidak penuh');let r=new FileReader();r.onload=()=>{db.settings.qris=r.result;save();$('#qrisPreview').innerHTML=`<img src="${db.settings.qris}" style="max-width:180px;border-radius:12px">`;toast('QRIS toko tersimpan di perangkat')};r.readAsDataURL(f)}}
+}
+function autoProcessIncoming(code){code=String(code||'').trim().replace(/[\\r\\n\\t]/g,'');if(!code||scanBusy)return;if(!/^\d{13}$/.test(code)){if($('#scanStatus'))$('#scanStatus').textContent='Barcode harus tepat 13 angka.';return}let now=Date.now();if(code===lastAutoScan&&now-lastAutoScanAt<900)return;lastAutoScan=code;lastAutoScanAt=now;scanBusy=true;clearTimeout(scanInputTimer);if($('#inBarcode'))$('#inBarcode').value=code;processIncoming(code);setTimeout(()=>{scanBusy=false;$('#inBarcode')?.focus()},400)}
+function autoAddSale(code){code=String(code||'').replace(/[\r\n\t ]/g,'').trim();if(!code)return;let digits=code.replace(/\D/g,'');let item=db.items.find(x=>String(x.barcode||'').replace(/\D/g,'')===digits);if(!item){toast('Barcode tidak ditemukan. Daftarkan barang terlebih dahulu di Barang Masuk.');return}let now=Date.now();if(digits===lastAutoScan&&now-lastAutoScanAt<900)return;lastAutoScan=digits;lastAutoScanAt=now;clearTimeout(scanInputTimer);addToCart(item);let inp=$('#saleBarcode');if(inp){inp.value='';setTimeout(()=>inp.focus(),30)}}
+function processIncoming(code){code=String(code||'').trim().replace(/[\\r\\n\\t]/g,'');if(!/^\d{13}$/.test(code)){toast('Barcode harus tepat 13 angka (EAN-13)');return}let item=db.items.find(x=>String(x.barcode||'').trim()===code);incomingModal(code,item)}
+function incomingModal(code,item){let isNew=!item;showModal(`<h3>${isNew?'Barang baru':'Tambah stok barang'}</h3><p class="small">Barcode: <b>${esc(code)}</b></p>${isNew?`<div class="field"><label>Nama barang *</label><input id="newName" placeholder="Nama barang" required></div><div class="formgrid"><div class="field"><label>Harga beli</label><input id="newBuy" type="number" min="0" value="0"></div><div class="field"><label>Harga jual *</label><input id="newPrice" type="number" min="0" value="0"></div></div><div class="field" style="margin-top:10px"><label>Satuan</label><input id="newUnit" value="pcs"></div>`:`<p><b>${esc(item.name)}</b> · stok saat ini ${item.stock} ${esc(item.unit||'pcs')}</p>`}<div class="field" style="margin-top:12px"><label>Jumlah barang masuk *</label><input id="inQty" type="number" min="1" step="1" value="1"></div><div class="modalactions"><button class="plain" id="cancelModal">Batal</button><button class="primary" id="saveIncoming">Simpan stok</button></div>`);$('#cancelModal').onclick=closeModal;$('#saveIncoming').onclick=()=>{let qty=Number($('#inQty').value);if(!Number.isInteger(qty)||qty<1)return toast('Jumlah harus minimal 1');if(isNew){let name=$('#newName').value.trim();if(!name)return toast('Isi nama barang');item={id:id(),barcode:code,name,unit:$('#newUnit').value.trim()||'pcs',buy:Number($('#newBuy').value)||0,price:Number($('#newPrice').value)||0,stock:0};db.items.push(item)}item.stock=Number(item.stock||0)+qty;db.receipts.push({id:id(),date:new Date().toISOString(),barcode:code,name:item.name,qty});save();closeModal();$('#inBarcode')&&($('#inBarcode').value='');toast(`Stok ${item.name} bertambah ${qty}`);render()}}
+function itemModal(item=null){showModal(`<h3>${item?'Edit barang':'Tambah barang'}</h3><div class="field"><label>Barcode</label><input id="mBarcode" value="${esc(item?.barcode||'')}" placeholder="13 angka (EAN-13)" inputmode="numeric" maxlength="13"></div><div class="field"><label>Nama barang *</label><input id="mName" value="${esc(item?.name||'')}" placeholder="Nama barang"></div><div class="formgrid"><div class="field"><label>Harga beli</label><input id="mBuy" type="number" value="${item?.buy||0}"></div><div class="field"><label>Harga jual</label><input id="mPrice" type="number" value="${item?.price||0}"></div><div class="field"><label>Stok</label><input id="mStock" type="number" value="${item?.stock||0}"></div><div class="field"><label>Satuan</label><input id="mUnit" value="${esc(item?.unit||'pcs')}"></div></div><div class="modalactions"><button class="plain" id="cancelModal">Batal</button><button class="primary" id="saveItem">Simpan</button></div>`);$('#cancelModal').onclick=closeModal;$('#saveItem').onclick=()=>{let name=$('#mName').value.trim(),barcode=$('#mBarcode').value.trim();if(!name)return toast('Nama barang wajib diisi');if(barcode&&!/^\d{13}$/.test(barcode))return toast('Barcode harus tepat 13 angka (EAN-13)');let x=item||{id:id()};Object.assign(x,{name,barcode,unit:$('#mUnit').value.trim()||'pcs',buy:Number($('#mBuy').value)||0,price:Number($('#mPrice').value)||0,stock:Number($('#mStock').value)||0});if(!item)db.items.push(x);save();closeModal();render();toast('Barang tersimpan')}}
+function renderPicks(q){let found=db.items.filter(x=>(x.name+' '+x.barcode).toLowerCase().includes((q||'').toLowerCase())).slice(0,8);$('#productPick').innerHTML=found.map(x=>`<button class="productcard" data-item="${x.id}" ${x.stock<=0?'disabled':''}><strong>${esc(x.name)}</strong><small>${esc(x.barcode||'Tanpa barcode')} · stok ${x.stock}</small><span class="price">${money(x.price)}</span><small>＋ Tambah ke keranjang</small></button>`).join('')||'<div class="empty">Barang tidak ditemukan di katalog.</div>';$('#productPick').querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>addToCart(db.items.find(x=>x.id===b.dataset.item)))}
+function addToCart(value){let item=typeof value==='string'?db.items.find(x=>String(x.barcode||'').replace(/\D/g,'')===String(value).replace(/\D/g,'')||(String(x.name||'').trim().toLowerCase()===value.trim().toLowerCase())):value;if(!item){toast('Barang belum ada di katalog. Tambahkan melalui Barang Masuk.');return}let line=cart.find(x=>x.item.id===item.id);if(line)line.qty++;else cart.push({item,qty:1});$('#saleBarcode')&&($('#saleBarcode').value='');renderCart();renderPicks('');}
+function renderCart(){let el=$('#cartList');if(!el)return;el.innerHTML=cart.map((l,i)=>`<div class="cartrow"><div class="desc"><b>${esc(l.item.name)}</b><small>${money(l.item.price)} × ${l.qty}</small></div><div class="qty"><button class="plain" data-dec="${i}">−</button><b>${l.qty}</b><button class="soft" data-inc="${i}">＋</button></div><button class="danger" data-del="${i}">×</button></div>`).join('')||'<div class="empty">Keranjang masih kosong.</div>';let total=cart.reduce((s,l)=>s+l.item.price*l.qty,0);$('#cartTotal').textContent=money(total);el.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{cart[b.dataset.dec].qty--;if(cart[b.dataset.dec].qty<=0)cart.splice(b.dataset.dec,1);renderCart()});el.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{cart[b.dataset.inc].qty++;renderCart()});el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{cart.splice(b.dataset.del,1);renderCart()})}
+function pay(){if(!cart.length)return toast('Keranjang masih kosong');for(let l of cart)if(l.qty>l.item.stock)return toast(`Stok ${l.item.name} tidak cukup (tersedia ${l.item.stock})`);let total=cart.reduce((s,l)=>s+l.item.price*l.qty,0);showModal(`<h3>Pembayaran</h3><p>Total: <b>${money(total)}</b></p><div class="formgrid"><button class="primary" id="payCash">Tunai</button><button class="soft" id="payQris">QRIS</button></div><div id="paymentArea" style="margin-top:12px"></div><div class="modalactions"><button class="plain" id="cancelModal">Kembali</button></div>`);$('#cancelModal').onclick=closeModal;$('#payCash').onclick=()=>finishPayment('Tunai',total);$('#payQris').onclick=()=>{let img=db.settings.qris||'';$('#paymentArea').innerHTML=`<div class="qrisbox">${img?`<img src="${img}" alt="QRIS toko">`:'<b>QRIS belum diatur</b><p class="small">Buka menu Laporan → Pengaturan pembayaran, lalu unggah gambar QRIS resmi toko.</p>'}<b>Bayar ${money(total)} melalui QRIS</b><p class="small">Pastikan pembayaran berhasil di aplikasi bank/e-wallet sebelum konfirmasi.</p><button class="primary" id="confirmQris" ${img?'':'disabled'}>Pembayaran diterima</button></div>`;if($('#confirmQris'))$('#confirmQris').onclick=()=>finishPayment('QRIS',total)}} 
+function finishPayment(method,total){let sale={id:id(),date:new Date().toISOString(),method,lines:cart.map(l=>({itemId:l.item.id,name:l.item.name,barcode:l.item.barcode,qty:l.qty,price:l.item.price})),total};sale.lines.forEach(l=>{let it=db.items.find(x=>x.id===l.itemId);if(it)it.stock-=l.qty});db.sales.push(sale);save();cart=[];closeModal();renderCart();renderPicks('');toast('Transaksi tersimpan · '+money(total));showReceipt(sale);printReceipt(sale)} 
+function showReceipt(sale){let rows=sale.lines.map(l=>`${l.name}\n${l.qty} x ${money(l.price)} = ${money(l.qty*l.price)}`).join('\n----------------\n');showModal(`<h3>Transaksi berhasil</h3><div id="receiptPrint" style="font-family:monospace;white-space:pre-wrap;font-size:12px;text-align:center">${esc(db.settings.store||'KASIR.COM')}\nSTRUK PEMBELIAN\n${new Date(sale.date).toLocaleString('id-ID')}\n----------------\n${esc(rows)}\n----------------\nTOTAL ${money(sale.total)}\nPembayaran: ${esc(sale.method)}\nTerima kasih</div><div class="modalactions"><button class="plain" id="closeReceipt">Tutup</button><button class="primary" id="printReceipt">Cetak struk</button></div>`);$('#closeReceipt').onclick=()=>{closeModal();$('#saleBarcode')?.focus()};$('#printReceipt').onclick=()=>printReceipt(sale)} 
+function printReceipt(sale){let content=$('#receiptPrint')?.innerText||'';let w=window.open('','_blank','width=360,height=600');if(!w){toast('Izinkan pop-up untuk mencetak struk');return}w.document.write(`<html><head><title>Struk</title><style>body{font:12px monospace;width:72mm;margin:3mm auto;white-space:pre-wrap;text-align:center}@media print{body{width:72mm}}</style></head><body>${esc(content)}<script>window.onload=()=>{window.print();window.onafterprint=()=>window.close()}<\/script></body></html>`);w.document.close()}
+function showModal(content){$('#overlay').innerHTML=`<div class="modalbg"><div class="modal">${content}</div></div>`}function closeModal(){$('#overlay').innerHTML=''}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function startCamera(){if(!('BarcodeDetector'in window)){toast('Browser tidak mendukung scan barcode kamera. Gunakan scanner USB/Bluetooth atau input manual.');return}try{let supported=await BarcodeDetector.getSupportedFormats().catch(()=>[]),wanted=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code','itf','codabar','data_matrix'],formats=supported.length?wanted.filter(x=>supported.includes(x)):wanted;let detector=new BarcodeDetector({formats});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});let video=$('#video');video.srcObject=stream;video.classList.remove('hidden');await video.play();$('#stopCam').disabled=false;if($('#scanStatus'))$('#scanStatus').textContent='Kamera aktif. Dekatkan barcode, pastikan fokus dan cahaya cukup.';scanBusy=false;scanTimer=setInterval(async()=>{if(!video||video.readyState<2||scanBusy)return;try{let codes=await detector.detect(video);if(codes.length){let code=String(codes[0].rawValue||'').trim();if(!code)return;stopCamera();if(page==='incoming')autoProcessIncoming(code);else if(page==='sale')autoAddSale(code)}}catch{}},180)}catch(e){toast('Kamera tidak dapat dibuka. Izinkan akses kamera dan gunakan HTTPS.')}}
+function stopCamera(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}let v=$('#video');if(v){v.srcObject=null;v.classList.add('hidden')}let b=$('#stopCam');if(b)b.disabled=true}
+
+ function exportExcel(){
+  const cell=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const sheet=(name,rows)=>`<Worksheet ss:Name="${cell(name).slice(0,31)}"><Table>${rows.map(row=>`<Row>${row.map(v=>{const num=typeof v==='number'&&Number.isFinite(v);return `<Cell><Data ss:Type="${num?'Number':'String'}">${cell(v)}</Data></Cell>`}).join('')}</Row>`).join('')}</Table></Worksheet>`;
+  const catalog=[['ID','Barcode','Nama Barang','Satuan','Harga Beli','Harga Jual','Stok'],...db.items.map(x=>[x.id,x.barcode,x.name,x.unit,x.buy||0,x.price||0,x.stock||0])];
+  const transactions=[['ID Transaksi','Tanggal','Metode','Jumlah Item','Total'],...db.sales.map(s=>[s.id,new Date(s.date).toLocaleString('id-ID'),s.method,s.lines.reduce((a,l)=>a+Number(l.qty||0),0),s.total])];
+  const detail=[['ID Transaksi','Tanggal','Nama Barang','Barcode','Qty','Harga','Subtotal'],...db.sales.flatMap(s=>s.lines.map(l=>[s.id,new Date(s.date).toLocaleString('id-ID'),l.name,l.barcode,l.qty,l.price,Number(l.qty||0)*Number(l.price||0)]))];
+  const incoming=[['Tanggal','Barcode','Nama Barang','Jumlah Masuk'],...db.receipts.map(r=>[new Date(r.date).toLocaleString('id-ID'),r.barcode,r.name,r.qty])];
+  const summary=[['Laporan','Nilai'],['Nama Toko',db.settings?.store||'KASIR.COM'],['Jenis barang',db.items.length],['Total stok',db.items.reduce((a,x)=>a+Number(x.stock||0),0)],['Total penjualan',db.sales.reduce((a,s)=>a+Number(s.total||0),0)],['Jumlah transaksi',db.sales.length],['Barang terjual',db.sales.reduce((a,s)=>a+s.lines.reduce((b,l)=>b+Number(l.qty||0),0),0)],['Barang masuk',db.receipts.reduce((a,r)=>a+Number(r.qty||0),0)]];
+  const xml=`<?xml version="1.0" encoding="UTF-8"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">${sheet('Ringkasan',summary)}${sheet('Katalog Stok',catalog)}${sheet('Transaksi',transactions)}${sheet('Detail Penjualan',detail)}${sheet('Barang Masuk',incoming)}</Workbook>`;
+  download('laporan-lengkap-kasir-com.xls','application/vnd.ms-excel;charset=utf-8','\ufeff'+xml);
+  toast('Laporan lengkap berhasil diekspor ke Excel');
+ }
+
+ function exportCsv(){let rows=[['Tanggal','Total','Barang','Jumlah']];db.sales.forEach(s=>s.lines.forEach(l=>rows.push([new Date(s.date).toLocaleString('id-ID'),s.total,l.name,l.qty])));download('laporan-kasir-com.csv','text/csv;charset=utf-8','\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n'))}
+function backup(){download('backup-kasir-com.json','application/json',JSON.stringify(db,null,2))}
+function restore(e){let f=e.target.files[0];if(!f)return;if(f.size>15*1024*1024){toast('File backup terlalu besar (maksimal 15 MB)');e.target.value='';return}let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d||!Array.isArray(d.items)||!Array.isArray(d.sales)||!Array.isArray(d.receipts||[]))throw Error('schema');if(d.items.some(x=>!x||typeof x.name!=='string'||!Number.isFinite(Number(x.price))||!Number.isFinite(Number(x.stock))))throw Error('item');if(d.sales.some(x=>!x||!Array.isArray(x.lines)||!Number.isFinite(Number(x.total))))throw Error('sale');let safe={items:d.items.map(x=>({...x,barcode:String(x.barcode||''),name:String(x.name).slice(0,200),price:Math.max(0,Number(x.price)||0),stock:Math.max(0,Number(x.stock)||0)})),sales:d.sales,receipts:d.receipts||[],settings:{...(d.settings||{})}};if(!confirm('Impor akan mengganti database saat ini. Cadangan lokal lama tetap disimpan. Lanjutkan?'))return;let previous=db;db=safe;if(!save()){db=previous;throw Error('storage')}render();toast('Backup tervalidasi dan berhasil diimpor')}catch{toast('Backup tidak valid atau penyimpanan gagal. Data lama dipertahankan bila impor gagal.')}finally{e.target.value=''}};r.readAsText(f)}
+function download(name,type,data){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+
+
+ // Local signup/login gate
+const kscAccountKey='ksc_creator_account_v1',kscSessionKey='ksc_creator_session_v1';
+const kscMsg=t=>{const el=$('#kscAuthMessage');if(el)el.textContent=t};
+function kscShowApp(){const g=$('#kscAuthGate'),a=$('#kscAppShell');g.style.display='none';a.style.display='block';render()}
+function kscHideApp(){const g=$('#kscAuthGate'),a=$('#kscAppShell');g.style.display='grid';a.style.display='none'}
+async function kscHash(password,salt){const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+password));return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function kscGetAccount(){try{return JSON.parse(localStorage.getItem(kscAccountKey)||'null')}catch{return null}}
+function kscSetMode(reg){$('#kscRegisterFields').classList.toggle('hidden',!reg);$('#kscConfirmField').classList.toggle('hidden',!reg);$('#kscLogin').classList.toggle('hidden',reg);$('#kscRegister').classList.toggle('hidden',!reg);$('#kscTabLogin').className=reg?'plain':'primary';$('#kscTabRegister').className=reg?'primary':'plain';kscMsg('')}
+function kscInstallAuth(){
+$('#kscTabLogin').onclick=()=>kscSetMode(false);$('#kscTabRegister').onclick=()=>kscSetMode(true);
+$('#kscRegister').onclick=async()=>{try{
+let name=$('#kscAuthName').value.trim(),email=$('#kscAuthEmail').value.trim().toLowerCase(),password=$('#kscAuthPassword').value,confirm=$('#kscAuthConfirm').value,existing=kscGetAccount();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error('Masukkan email valid.');
+if(password.length<8)throw Error('Kata sandi minimal 8 karakter.');
+if(password!==confirm)throw Error('Konfirmasi kata sandi tidak sama.');
+if(existing){
+ if(email!==existing.email)throw Error('Akun sudah terdaftar. Gunakan email akun tersebut untuk masuk.');
+ if(await kscHash(password,existing.salt)!==existing.hash)throw Error('Akun sudah terdaftar. Kata sandi salah; pilih Masuk dan periksa kata sandi.');
+ localStorage.setItem(kscSessionKey,'1');kscMsg('Akun ditemukan, berhasil masuk.');kscShowApp();return;
+}
+if(!name)throw Error('Masukkan nama pemilik.');
+let salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join(''),hash=await kscHash(password,salt);
+localStorage.setItem(kscAccountKey,JSON.stringify({name,email,salt,hash,createdAt:new Date().toISOString()}));
+localStorage.setItem(kscSessionKey,'1');kscShowApp();
+}catch(e){kscMsg(e.message||'Pendaftaran gagal')}};
+$('#kscLogin').onclick=async()=>{try{let acc=kscGetAccount();if(!acc)throw Error('Belum ada akun. Pilih Daftar akun terlebih dahulu.');let email=$('#kscAuthEmail').value.trim().toLowerCase(),password=$('#kscAuthPassword').value;if(email!==acc.email)throw Error('Email tidak cocok.');if(await kscHash(password,acc.salt)!==acc.hash)throw Error('Kata sandi salah.');localStorage.setItem(kscSessionKey,'1');kscShowApp()}catch(e){kscMsg(e.message||'Login gagal')}};
+$('#kscAuthPassword').onkeydown=e=>{if(e.key==='Enter')$('#kscLogin').click()};$('#kscAuthConfirm').onkeydown=e=>{if(e.key==='Enter')$('#kscRegister').click()};
+$('#kscSignOut').onclick=()=>{localStorage.removeItem(kscSessionKey);kscHideApp();kscSetMode(false);kscMsg('Anda telah keluar.')};
+if(localStorage.getItem(kscSessionKey)==='1'&&kscGetAccount())kscShowApp();
+}
+kscInstallAuth();
+
+ render();
+})();
+</script></body></html>
